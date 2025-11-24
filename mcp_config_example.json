@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "crm-employee-management": {
+      "command": "python3",
+      "args": [
+        "/absolute/path/to/your/project/crm_mcp_server_mcp.py"
+      ],
+      "env": {}
+    }
+  }
+}
+
