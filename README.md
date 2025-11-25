@@ -102,9 +102,9 @@ The CRM Employee Management MCP Server (Model Context Protocol) exposes CRM func
 pip install git+https://github.com/modelcontextprotocol/python-sdk.git
 
 # Start the MCP server
-./start_crm_mcp_mcp.sh
+./start_crm_mcp.sh
 # or
-python3 crm_mcp_server_mcp.py
+python3 crm_mcp_server.py
 ```
 
 **MCP Server Tools:**
@@ -133,12 +133,12 @@ The CRM Employee Management REST API Server is a comprehensive REST API server f
 
 ```bash
 # Easy way: Use the startup script
-./start_crm_mcp.sh
+./start_crm_rest.sh
 
 # Or manually:
-python3 crm_mcp_server.py
+python3 crm_rest_server.py
 # or
-uvicorn crm_mcp_server:app --reload --port 8083
+uvicorn crm_rest_server:app --reload --port 8083
 ```
 
 The CRM server will be available at `http://localhost:8083` and provides:
@@ -299,8 +299,8 @@ mcp/
 │   ├── app/                # Next.js app directory
 │   ├── components/         # React components
 │   └── lib/                # Utilities
-├── crm_mcp_server.py       # CRM REST API server
-├── crm_mcp_server_mcp.py   # CRM MCP Server (for LLM integration)
+├── crm_rest_server.py      # CRM REST API server
+├── crm_mcp_server.py       # CRM MCP Server (for LLM integration)
 ├── mcp_config.json         # MCP client configuration example
 ├── MCP_SETUP.md            # MCP Server setup guide
 ├── pyproject.toml          # Python package config
@@ -378,14 +378,14 @@ pip install git+https://github.com/modelcontextprotocol/python-sdk.git
 
 2. **Start the MCP Server:**
 ```bash
-./start_crm_mcp_mcp.sh
+./start_crm_mcp.sh
 # or
-python3 crm_mcp_server_mcp.py
+python3 crm_mcp_server.py
 ```
 
 3. **Configure Claude Desktop or Cursor:**
    - See `MCP_SETUP.md` for detailed instructions
-   - Add the MCP server configuration pointing to `crm_mcp_server_mcp.py`
+   - Add the MCP server configuration pointing to `crm_mcp_server.py`
 
 ### Available Tools
 
@@ -416,7 +416,7 @@ The LLM will automatically use the appropriate MCP tools to fulfill your request
 
 ### Data Store Integration
 
-The MCP server uses the same data store as the REST API server (`crm_mcp_server.py`). Both servers share the same `employees_db` dictionary, so changes made through one interface are visible in the other.
+The MCP server uses the same data store as the REST API server (`crm_rest_server.py`). Both servers share the same `employees_db` dictionary, so changes made through one interface are visible in the other.
 
 ### Documentation
 

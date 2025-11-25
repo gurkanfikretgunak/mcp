@@ -210,7 +210,7 @@ export function MCPHub({ connections, onConnectionsChange, onTestConnection, gat
             // Add helpful hint for connection errors
             if (errorMsg.includes('not running') || errorMsg.includes('Connection refused')) {
               if (connection.type === "crm") {
-                errorMsg += `\n\n💡 Tip: Start the CRM server with: ./start_crm_mcp.sh`
+                errorMsg += `\n\n💡 Tip: Start the CRM server with: ./start_crm_rest.sh`
               } else {
                 errorMsg += `\n\n💡 Tip: Make sure the REST service is running at ${connection.url}`
               }

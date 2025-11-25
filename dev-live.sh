@@ -139,15 +139,15 @@ else
 fi
 sleep 2
 
-# Start CRM MCP Server
-echo -e "${CYAN}[3/4] Starting CRM MCP Server on port 8083...${NC}"
+# Start CRM REST Server
+echo -e "${CYAN}[3/4] Starting CRM REST Server on port 8083...${NC}"
 if [ "$MACHINE" = "Mac" ]; then
-    osascript -e "tell application \"Terminal\" to do script \"cd '$SCRIPT_DIR' && echo '╔══════════════════════════════════════════════════════════════╗' && echo '║         CRM Employee Management MCP Server (Port 8083)        ║' && echo '╚══════════════════════════════════════════════════════════════╝' && echo '' && echo 'Starting CRM MCP Server...' && echo 'Health Check: http://localhost:8083/health' && echo 'API Endpoint: http://localhost:8083/api/employees' && echo '' && python3 crm_mcp_server.py\""
+    osascript -e "tell application \"Terminal\" to do script \"cd '$SCRIPT_DIR' && echo '╔══════════════════════════════════════════════════════════════╗' && echo '║         CRM Employee Management REST Server (Port 8083)        ║' && echo '╚══════════════════════════════════════════════════════════════╝' && echo '' && echo 'Starting CRM REST Server...' && echo 'Health Check: http://localhost:8083/health' && echo 'API Endpoint: http://localhost:8083/api/employees' && echo '' && python3 crm_rest_server.py\""
 elif [ "$MACHINE" = "Linux" ]; then
-    gnome-terminal -- bash -c "cd '$SCRIPT_DIR' && echo '╔══════════════════════════════════════════════════════════════╗' && echo '║         CRM Employee Management MCP Server (Port 8083)        ║' && echo '╚══════════════════════════════════════════════════════════════╝' && echo '' && echo 'Starting CRM MCP Server...' && echo 'Health Check: http://localhost:8083/health' && echo 'API Endpoint: http://localhost:8083/api/employees' && echo '' && python3 crm_mcp_server.py; exec bash" &
+    gnome-terminal -- bash -c "cd '$SCRIPT_DIR' && echo '╔══════════════════════════════════════════════════════════════╗' && echo '║         CRM Employee Management REST Server (Port 8083)        ║' && echo '╚══════════════════════════════════════════════════════════════╝' && echo '' && echo 'Starting CRM REST Server...' && echo 'Health Check: http://localhost:8083/health' && echo 'API Endpoint: http://localhost:8083/api/employees' && echo '' && python3 crm_rest_server.py; exec bash" &
 else
-    echo -e "${YELLOW}⚠ Unsupported OS. Please start CRM MCP Server manually:${NC}"
-    echo "   python3 crm_mcp_server.py"
+    echo -e "${YELLOW}⚠ Unsupported OS. Please start CRM REST Server manually:${NC}"
+    echo "   python3 crm_rest_server.py"
 fi
 sleep 2
 

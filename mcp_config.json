@@ -3,7 +3,7 @@
     "crm-employee-management": {
       "command": "python3",
       "args": [
-        "/Users/gurkanfikretgunak/Documents/GitHub/mcp/crm_mcp_server_mcp.py"
+        "/Users/gurkanfikretgunak/Documents/GitHub/mcp/crm_mcp_server.py"
       ],
       "env": {}
     }

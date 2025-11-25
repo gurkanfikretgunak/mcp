@@ -53,7 +53,7 @@ The CRM MCP Server exposes the following tools:
     "crm-employee-management": {
       "command": "python3",
       "args": [
-        "/absolute/path/to/your/project/crm_mcp_server_mcp.py"
+        "/absolute/path/to/your/project/crm_mcp_server.py"
       ],
       "env": {}
     }
@@ -80,14 +80,14 @@ The configuration file is usually at:
 3. Add a new MCP server with:
    - Name: `crm-employee-management`
    - Command: `python3`
-   - Args: `["/absolute/path/to/your/project/crm_mcp_server_mcp.py"]`
+   - Args: `["/absolute/path/to/your/project/crm_mcp_server.py"]`
 
 ## Testing the MCP Server
 
 You can test the MCP server manually:
 
 ```bash
-python3 crm_mcp_server_mcp.py
+python3 crm_mcp_server.py
 ```
 
 The server communicates via stdio, so it's designed to be used by MCP clients, not directly.
@@ -120,7 +120,7 @@ Make sure to use absolute paths in the configuration file, not relative paths.
 
 ### Data Store
 
-The MCP server uses the same data store as the REST API server (`crm_mcp_server.py`). Both servers share the same `employees_db` dictionary, so changes made through one interface are visible in the other.
+The MCP server uses the same data store as the REST API server (`crm_rest_server.py`). Both servers share the same `employees_db` dictionary, so changes made through one interface are visible in the other.
 
 ## Example Usage
 

@@ -82,10 +82,10 @@ kill_by_name "gateway.main:app" "Gateway"
 kill_by_name "uvicorn.*gateway" "Gateway"
 echo ""
 
-# Stop CRM MCP Server (port 8083)
-echo -e "${CYAN}[3/4] Stopping CRM MCP Server...${NC}"
-kill_port 8083 "CRM MCP Server"
-kill_by_name "crm_mcp_server.py" "CRM MCP Server"
+# Stop CRM REST Server (port 8083)
+echo -e "${CYAN}[3/4] Stopping CRM REST Server...${NC}"
+kill_port 8083 "CRM REST Server"
+kill_by_name "crm_rest_server.py" "CRM REST Server"
 echo ""
 
 # Stop Inspector (port 3000)

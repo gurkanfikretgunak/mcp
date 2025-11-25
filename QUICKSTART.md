@@ -184,10 +184,10 @@ If you prefer to start services manually:
 # Terminal 2 - Gateway
 uvicorn gateway.main:app --reload --host 0.0.0.0 --port 8080
 
-# Terminal 3 - CRM MCP Server
-./start_crm_mcp.sh
+# Terminal 3 - CRM REST API Server
+./start_crm_rest.sh
 # or
-python3 crm_mcp_server.py
+python3 crm_rest_server.py
 
 # Terminal 4 - Inspector
 cd inspector && npm run dev

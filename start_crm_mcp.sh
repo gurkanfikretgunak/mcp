@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Start CRM Employee Management MCP Server
-# This script starts the CRM MCP server on port 8083
+# Start CRM Employee Management MCP Server (Model Context Protocol)
+# This script starts the MCP server for LLM integration
 
-echo "Starting CRM Employee Management MCP Server..."
-echo "=============================================="
+echo "Starting CRM Employee Management MCP Server (MCP)..."
+echo "====================================================="
 echo ""
 
 # Check if Python is available
@@ -17,31 +17,35 @@ else
     exit 1
 fi
 
-# Check if required packages are installed
-if ! $PYTHON_CMD -c "import fastapi" 2>/dev/null; then
-    echo "Installing required packages..."
-    pip3 install -r requirements.txt
-elif ! $PYTHON_CMD -c "import email_validator" 2>/dev/null; then
-    echo "Installing missing email-validator package..."
-    pip3 install email-validator
+# Get the script directory
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+MCP_SERVER_PATH="$SCRIPT_DIR/crm_mcp_server.py"
+
+# Check if MCP SDK is installed
+if ! $PYTHON_CMD -c "import sys; import site; sys.path.insert(0, site.getsitepackages()[0] if site.getsitepackages() else ''); from mcp.server.stdio import stdio_server" 2>/dev/null; then
+    echo "MCP SDK not found. Installing..."
+    pip3 install git+https://github.com/modelcontextprotocol/python-sdk.git
 fi
 
-# Start the server
-echo "CRM MCP Server will be available at: http://localhost:8083"
-echo "Health check: http://localhost:8083/health"
-echo "API endpoints:"
-echo "  - GET    /api/employees"
-echo "  - GET    /api/employees/{id}"
-echo "  - POST   /api/employees"
-echo "  - PUT    /api/employees/{id}"
-echo "  - DELETE /api/employees/{id}"
-echo "  - GET    /api/employees/search?q={query}"
-echo "  - GET    /api/employees/department/{dept}"
-echo "  - GET    /api/employees/stats"
-echo "  - GET    /api/departments"
+# Check if the MCP server file exists
+if [ ! -f "$MCP_SERVER_PATH" ]; then
+    echo "Error: MCP server file not found at $MCP_SERVER_PATH"
+    exit 1
+fi
+
+echo "MCP Server will communicate via stdio (standard input/output)"
+echo "This server is designed to be used by MCP clients like Claude Desktop or Cursor"
+echo ""
+echo "To use with Claude Desktop:"
+echo "  1. Open Claude Desktop settings"
+echo "  2. Add MCP server configuration (see MCP_SETUP.md)"
+echo "  3. Restart Claude Desktop"
+echo ""
+echo "Server file: $MCP_SERVER_PATH"
 echo ""
 echo "Press CTRL+C to stop the server"
 echo ""
 
-$PYTHON_CMD crm_mcp_server.py
+# Run the MCP server
+$PYTHON_CMD "$MCP_SERVER_PATH"
 
